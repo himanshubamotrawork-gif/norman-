@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harvey Norman – Up to $500 Gift Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #0057A8;
+      --blue-dark: #003f7d;
+      --blue-light: #e8f1fb;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #777;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: #f0f4fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,87,168,0.13);
+    }
+
+    /* Header */
+    .card-header {
+      background: var(--blue);
+      padding: 22px 24px;
+      text-align: center;
+    }
+
+    .card-header .brand {
+      color: var(--white);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Body */
+    .card-body {
+      padding: 32px 28px 24px;
+    }
+
+    .offer-amount {
+      text-align: center;
+      color: var(--blue);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .offer-label {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    /* Steps */
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-num {
+      background: var(--blue);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* CTA */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    .cta-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: #e5eaf2;
+      margin: 20px 0;
+    }
+
+    /* Availability */
+    .availability {
+      text-align: center;
+      padding-bottom: 4px;
+    }
+
+    .availability strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .availability span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      margin-top: 16px;
+      box-shadow: 0 8px 40px rgba(0,87,168,0.10);
+      overflow: hidden;
+    }
+
+    .faq-section .faq-title {
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 800;
+      padding: 24px 28px 16px;
+    }
+
+    .faq-item {
+      border-top: 1px solid #e5eaf2;
+      padding: 0 28px;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .faq-plus {
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+
+    .faq-answer {
+      display: none;
+      font-size: 14px;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    /* Outer wrapper */
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- Main Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="brand">Harvey Norman</div>
+    </div>
+
+    <div class="card-body">
+      <div class="offer-amount">Up to $500</div>
+      <div class="offer-label">Harvey Norman Gift Card</div>
+
+      <ul class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Continue to Offer</div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Enter basic details</div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Complete 4–5 partner offers</div>
+        </li>
+        <li class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Receive a Gift Card</div>
+        </li>
+      </ul>
+
+      <a href="https://giftclick.org/aff_c?offer_id=4368&aff_id=17763" target="_blank" class="cta-btn">Continue</a>
+      <p class="cta-note">Complete 4–5 partner offers to finish the review process</p>
+
+      <div class="divider"></div>
+
+      <div class="availability">
+        <strong>Available to residents of:</strong>
+        <span>USA · UK · Canada · Australia</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Card -->
+  <div class="faq-section">
+    <div class="faq-title">Frequently Asked Questions</div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        What is this program?
+        <span class="faq-plus">+</span>
+      </div>
+      <div class="faq-answer">
+        This is a rewards program that allows you to earn a Harvey Norman gift card by completing a few simple partner offers. It's a great way to get value on your next purchase.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How do I qualify?
+        <span class="faq-plus">+</span>
+      </div>
+      <div class="faq-answer">
+        Simply enter your basic details and complete 4–5 partner offers as instructed. Once verified, your gift card will be issued to you.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Is this affiliated with Harvey Norman?
+        <span class="faq-plus">+</span>
+      </div>
+      <div class="faq-answer">
+        This promotion is run by a third-party rewards partner. Harvey Norman gift cards are provided as the reward upon successful completion of the program.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
